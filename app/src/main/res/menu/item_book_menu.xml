@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/menuReadingStatus"
+        android:title="@string/menu_reading_status">
+        <menu>
+            <!-- TODO reading statuses -->
+        </menu>
+    </item>
+    <item
+        android:id="@+id/actionDeleteBook"
+        android:title="@string/action_delete" />
+</menu>
