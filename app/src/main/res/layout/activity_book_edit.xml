@@ -36,6 +36,7 @@
                 android:layout_height="200dp"
                 android:layout_gravity="center_horizontal"
                 android:scaleType="centerCrop"
+                android:visibility="gone"
                 android:contentDescription="@string/desc_book_photo" />
 
             <LinearLayout
@@ -52,6 +53,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:layout_marginEnd="8dp"
+                    app:icon="@drawable/baseline_photo_camera_24"
                     android:text="@string/button_take_photo" />
 
                 <com.google.android.material.button.MaterialButton
@@ -61,6 +63,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:layout_marginStart="8dp"
+                    app:icon="@drawable/baseline_photo_24"
                     android:text="@string/button_pick_gallery" />
 
             </LinearLayout>
@@ -199,6 +202,7 @@
         android:layout_height="wrap_content"
         android:layout_margin="16dp"
         android:contentDescription="@string/fab_save"
+        app:srcCompat="@drawable/baseline_check_24"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 

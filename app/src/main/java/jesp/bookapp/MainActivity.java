@@ -26,8 +26,13 @@ public class MainActivity extends AppCompatActivity {
             int itemId = item.getItemId();
             if (itemId == R.id.nav_books) {
                 fragment = new BookListFragment();
-            } else {
+            } else if (itemId == R.id.nav_reading_list) {
                 fragment = new ReadingListFragment();
+            } else if (itemId == R.id.nav_search) {
+                // TODO
+                return false;
+            } else {
+                return false;
             }
             getSupportFragmentManager().beginTransaction()
                     .replace(R.id.frameLayoutMain, fragment)
