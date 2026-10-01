@@ -4,14 +4,17 @@
     <!-- TODO icons -->
     <item
         android:id="@+id/nav_search"
+        android:icon="@drawable/baseline_search_24"
         android:title="@string/nav_search"
         app:showAsAction="ifRoom" />
     <item
         android:id="@+id/nav_books"
+        android:icon="@drawable/baseline_menu_book_24"
         android:title="@string/nav_books"
         app:showAsAction="ifRoom" />
     <item
         android:id="@+id/nav_reading_list"
+        android:icon="@drawable/baseline_bookmark_24"
         android:title="@string/nav_reading_list"
         app:showAsAction="ifRoom" />
 </menu>

@@ -17,6 +17,7 @@
         android:layout_marginBottom="5dp"
         android:scaleType="centerCrop"
         android:contentDescription="@string/desc_book_photo"
+        android:src="@drawable/baseline_menu_book_24"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -96,6 +97,7 @@
             android:layout_width="46dp"
             android:layout_height="46dp"
             android:layout_marginStart="4dp"
+            android:src="@drawable/baseline_more_vert_24"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
