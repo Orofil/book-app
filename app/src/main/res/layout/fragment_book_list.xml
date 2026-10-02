@@ -25,7 +25,7 @@
             android:layout_marginEnd="8dp" />
 
         <Spinner
-            android:id="@+id/spinner_sort"
+            android:id="@+id/spinnerSort"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1" />
