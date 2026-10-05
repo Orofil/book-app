@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- SortOption enum -->
+    <string-array name="sort_options">
+        <item>Author &amp; Title</item>
+        <item>Title</item>
+        <item>Year</item>
+    </string-array>
+</resources>

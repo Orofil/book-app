@@ -6,7 +6,7 @@
     android:layout_height="wrap_content"
     android:paddingTop="10dp"
     android:paddingBottom="10dp"
-    tools:context=".BookListItemFragment">
+    tools:context=".ListItem" >
 
     <ImageView
         android:id="@+id/ivBookImage"
