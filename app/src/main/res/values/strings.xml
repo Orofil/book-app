@@ -10,17 +10,16 @@
     <string name="label_sort_by">Sort by</string>
     <string name="label_group_by_location">Group by location</string>
     <string name="empty_books">Tap + to add a book!</string>
-    <string name="empty_reading_list">Nothing to read…\n(use the three dots in the book list!)</string> <!-- TODO see if works -->
+    <string name="empty_reading_list">Nothing to read…\n(use the three dots in the book list!)</string>
     <string name="fab_add_book">Add book</string>
     <string name="group_no_location">No location</string>
 
     <!-- Book item -->
     <string name="label_by">by %1$s</string>
-    <string name="label_unknown_writer">Unknown author</string>
+    <string name="label_unknown_author">Unknown author</string>
     <string name="label_page_count">%1$d pages</string>
     <string name="label_location_value">Location: %1$s</string>
     <string name="label_comment_value">Comment: %1$s</string>
-    <string name="desc_more_options">More options</string> <!-- TODO what? -->
     <string name="menu_reading_status">Reading status</string>
 
     <!-- Add / edit book -->

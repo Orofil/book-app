@@ -176,12 +176,10 @@
                 android:layout_height="wrap_content" />
 
             <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/layoutComment"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:visibility="gone"
-                android:hint="@string/label_comment"> <!-- TODO is ID needed? Also TODO why is visibility gone? -->
+                android:hint="@string/label_comment">
 
                 <com.google.android.material.textfield.TextInputEditText
                     android:id="@+id/editComment"
