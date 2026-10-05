@@ -3,14 +3,16 @@ package jesp.bookapp;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.fragment.app.Fragment;
+import androidx.room.Room;
 
 import android.os.Bundle;
 
+import jesp.bookapp.db.Database;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class MainActivity extends AppCompatActivity {
 
-//    public static Database db;
+    public static Database db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -44,9 +46,9 @@ public class MainActivity extends AppCompatActivity {
             bottomNavigationView.setSelectedItemId(R.id.nav_books);
         }
 
-//        db = Room.databaseBuilder(
-//                getApplicationContext(),
-//                Database.class,
-//                "book-app-db").allowMainThreadQueries().build();
+        db = Room.databaseBuilder(
+                getApplicationContext(),
+                Database.class,
+                "book-app-db").allowMainThreadQueries().build();
     }
 }
