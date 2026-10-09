@@ -19,15 +19,12 @@ import android.widget.ArrayAdapter;
 import android.widget.CompoundButton;
 import android.widget.Spinner;
 import android.widget.TextView;
-import android.widget.Toast;
 
-import jesp.bookapp.db.Book;
 import jesp.bookapp.db.BookWithAuthors;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.materialswitch.MaterialSwitch;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 public class BookListFragment extends Fragment {
@@ -61,8 +58,8 @@ public class BookListFragment extends Fragment {
         adapter = new BookAdapter(new BookAdapter.BookActionListener() {
             @Override
             public void onBookClick(BookWithAuthors book) {
-                Intent intent = new Intent(requireContext(), AddEditBookActivity.class);
-                intent.putExtra(AddEditBookActivity.EXTRA_BOOK_ID, book.book.getID());
+                Intent intent = new Intent(requireContext(), EditBookActivity.class);
+                intent.putExtra(EditBookActivity.EXTRA_BOOK_ID, book.book.getID());
                 startActivity(intent);
             }
 
@@ -95,24 +92,10 @@ public class BookListFragment extends Fragment {
 
         groupByLocationSwitch.setOnCheckedChangeListener((CompoundButton buttonView, boolean isChecked) -> refreshList());
 
-//        fab.setOnClickListener(v -> startActivity(new Intent(requireContext(), AddEditBookActivity.class)));
-        fab.setOnClickListener(l -> {
-            Book book = new Book();
-            book.setTitle("Sample book");
-            book.setLocation("Somewhere on my bookshelf");
-            book.setPublisher("Otava");
-            book.setYear(2026);
-            book.setPageCount(480);
-            book.setComment("This is a good book that I should definitely read.");
+        // Open book creation
+        fab.setOnClickListener(v -> startActivity(new Intent(requireContext(), EditBookActivity.class)));
 
-            List<String> authors = Arrays.asList("Antti Tuuri", "Heidi Jaatinen");
-
-            viewModel.insertBook(book, authors, () -> {
-                Toast.makeText(this.getContext(), R.string.msg_book_saved, Toast.LENGTH_SHORT).show();
-                refreshList();
-            });
-        });
-
+        // Refresh book list when books are changed
         viewModel.getAllBooks().observe(getViewLifecycleOwner(), books -> {
             listedBooks = books == null ? new ArrayList<>() : books;
             refreshList();
