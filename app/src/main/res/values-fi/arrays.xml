@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- SortOption enum -->
+    <string-array name="sort_options">
+        <item>Kirjailija ja nimi</item>
+        <item>Nimi</item>
+        <item>Vuosi</item>
+    </string-array>
+
+    <!-- SortOption enum -->
+    <string-array name="book_statuses">
+        <item>Omistuksessa</item>
+        <item>Luen parhaillaan</item>
+        <item>Luettu</item>
+        <item>Lukulistalla</item>
+    </string-array>
+</resources>

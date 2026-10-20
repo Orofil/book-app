@@ -45,4 +45,7 @@
     <string name="action_cancel">Cancel</string>
     <string name="action_delete_confirm">Delete</string>
     <string name="desc_book_photo">Book photo</string>
+
+    <string name="msg_camera_permission_required">Camera permission is required to take photos.</string>
+    <string name="msg_storage_permission_required">Storage permission is required to save photos.</string>
 </resources>

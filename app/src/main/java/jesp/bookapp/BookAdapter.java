@@ -12,6 +12,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
 import jesp.bookapp.db.Book;
 import jesp.bookapp.db.BookWithAuthors;
 
@@ -146,6 +147,18 @@ public class BookAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 textComment.setVisibility(View.VISIBLE);
             } else {
                 textComment.setVisibility(View.GONE);
+            }
+
+            if (book.getPhotoURI() != null) {
+                Glide.with(context)
+                        .load(android.net.Uri.parse(book.getPhotoURI()))
+                        .placeholder(R.drawable.baseline_menu_book_24)
+                        .error(R.drawable.baseline_menu_book_24)
+                        .centerCrop()
+                        .into(ivBookImage);
+            } else {
+                Glide.with(context).clear(ivBookImage);
+                ivBookImage.setImageResource(R.drawable.baseline_menu_book_24);
             }
 
             itemView.setOnClickListener(v -> {

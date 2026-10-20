@@ -21,6 +21,7 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.core.content.ContextCompat;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.bumptech.glide.Glide;
 import jesp.bookapp.db.Book;
 import jesp.bookapp.db.BookWithAuthors;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
@@ -50,7 +51,48 @@ public class EditBookActivity extends AppCompatActivity {
     private TextInputEditText editPages;
     private TextInputEditText editComment;
 
-    private String coverURI;
+    private String coverUri;
+    private String pendingPictureUri;
+
+    private final ActivityResultLauncher<String> requestCameraPermissionLauncher =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
+                if (granted) {
+                    onTakePhotoClicked();
+                } else {
+                    Toast.makeText(this, R.string.msg_camera_permission_required, Toast.LENGTH_LONG).show();
+                }
+            });
+
+    private final ActivityResultLauncher<String> requestStoragePermissionLauncher =
+            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
+                if (granted) {
+                    launchCamera();
+                } else {
+                    Toast.makeText(this, R.string.msg_storage_permission_required, Toast.LENGTH_LONG).show();
+                }
+            });
+
+    private final ActivityResultLauncher<Uri> takePictureLauncher =
+            registerForActivityResult(new ActivityResultContracts.TakePicture(), success -> {
+                if (success != null && success && pendingPictureUri != null) {
+                    coverUri = pendingPictureUri;
+                    updateCoverPreview();
+                }
+            });
+
+    private final ActivityResultLauncher<PickVisualMediaRequest> pickMediaLauncher =
+            registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
+                if (uri == null) {
+                    return;
+                }
+                String saved = ImageStorageUtil.copyToPictures(this, uri, ImageStorageUtil.newFileName());
+                if (saved != null) {
+                    coverUri = saved;
+                    updateCoverPreview();
+                } else {
+                    Toast.makeText(this, R.string.msg_storage_permission_required, Toast.LENGTH_LONG).show();
+                }
+            });
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -93,6 +135,9 @@ public class EditBookActivity extends AppCompatActivity {
         editPages = findViewById(R.id.editPages);
         editComment = findViewById(R.id.editComment);
 
+        findViewById(R.id.btnBookPhotoCamera).setOnClickListener(v -> onTakePhotoClicked());
+        findViewById(R.id.btnBookPhotoGallery).setOnClickListener(v -> onPickFromGalleryClicked());
+
         FloatingActionButton fabSave = findViewById(R.id.fabSave);
         fabSave.setOnClickListener(v -> onSaveClicked());
     }
@@ -107,12 +152,51 @@ public class EditBookActivity extends AppCompatActivity {
         editPages.setText(book.getPageCount() == null ? "" : String.valueOf(book.getPageCount()));
         editComment.setText(book.getComment());
 
-        coverURI = book.getPhotoURI();
-        if (coverURI != null) {
-            Uri uri = Uri.parse(coverURI);
-            imageCover.setImageURI(uri);
+        coverUri = book.getPhotoURI();
+        updateCoverPreview();
+    }
+
+    private void updateCoverPreview() {
+        if (coverUri != null) {
             imageCover.setVisibility(View.VISIBLE);
+            Glide.with(this)
+                    .load(Uri.parse(coverUri))
+                    .centerCrop()
+                    .into(imageCover);
+        } else {
+            imageCover.setVisibility(View.GONE);
+            Glide.with(this).clear(imageCover);
+            imageCover.setImageDrawable(null);
         }
+    }
+
+    private void onPickFromGalleryClicked() {
+        pickMediaLauncher.launch(new PickVisualMediaRequest.Builder()
+                .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
+                .build());
+    }
+
+    private void onTakePhotoClicked() {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+            requestCameraPermissionLauncher.launch(Manifest.permission.CAMERA);
+            return;
+        }
+        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.P // TODO is this needed
+                && ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+            requestStoragePermissionLauncher.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE);
+            return;
+        }
+        launchCamera();
+    }
+
+    private void launchCamera() {
+        ImageStorageUtil.Destination destination = ImageStorageUtil.createImageDestination(this, ImageStorageUtil.newFileName());
+        if (destination.writeUri == null) {
+            Toast.makeText(this, R.string.msg_storage_permission_required, Toast.LENGTH_LONG).show();
+            return;
+        }
+        pendingPictureUri = destination.displayUriString;
+        takePictureLauncher.launch(destination.writeUri);
     }
 
     private void onSaveClicked() {
@@ -130,7 +214,7 @@ public class EditBookActivity extends AppCompatActivity {
         book.setYear(parseIntOrNull(textOf(editYear)));
         book.setPageCount(parseIntOrNull(textOf(editPages)));
         book.setComment(textOf(editComment));
-        book.setPhotoURI(coverURI);
+        book.setPhotoURI(coverUri);
 
         List<String> authorNames = new ArrayList<>(Arrays.asList(textOf(editAuthors).split(",")));
 
