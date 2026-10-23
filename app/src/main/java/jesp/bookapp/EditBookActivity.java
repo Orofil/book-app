@@ -63,15 +63,6 @@ public class EditBookActivity extends AppCompatActivity {
                 }
             });
 
-    private final ActivityResultLauncher<String> requestStoragePermissionLauncher =
-            registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
-                if (granted) {
-                    launchCamera();
-                } else {
-                    Toast.makeText(this, R.string.msg_storage_permission_required, Toast.LENGTH_LONG).show();
-                }
-            });
-
     private final ActivityResultLauncher<Uri> takePictureLauncher =
             registerForActivityResult(new ActivityResultContracts.TakePicture(), success -> {
                 if (success != null && success && pendingPictureUri != null) {
@@ -179,11 +170,6 @@ public class EditBookActivity extends AppCompatActivity {
     private void onTakePhotoClicked() {
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
             requestCameraPermissionLauncher.launch(Manifest.permission.CAMERA);
-            return;
-        }
-        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.P // TODO is this needed
-                && ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
-            requestStoragePermissionLauncher.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE);
             return;
         }
         launchCamera();
