@@ -6,4 +6,12 @@
         <item>Title</item>
         <item>Year</item>
     </string-array>
+
+    <!-- BookStatus enum -->
+    <string-array name="book_statuses">
+        <item>Owned</item>
+        <item>Currently Reading</item>
+        <item>Read</item>
+        <item>Wishlist</item>
+    </string-array>
 </resources>

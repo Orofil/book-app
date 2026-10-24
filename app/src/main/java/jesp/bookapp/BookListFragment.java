@@ -20,6 +20,7 @@ import android.widget.CompoundButton;
 import android.widget.Spinner;
 import android.widget.TextView;
 
+import jesp.bookapp.db.BookStatus;
 import jesp.bookapp.db.BookWithAuthors;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.materialswitch.MaterialSwitch;
@@ -61,6 +62,12 @@ public class BookListFragment extends Fragment {
                 Intent intent = new Intent(requireContext(), EditBookActivity.class);
                 intent.putExtra(EditBookActivity.EXTRA_BOOK_ID, book.book.getID());
                 startActivity(intent);
+            }
+
+            @Override
+            public void onStatusChange(BookWithAuthors book, BookStatus newStatus) {
+                book.book.setStatus(newStatus);
+                viewModel.updateBook(book.book, null);
             }
 
             @Override

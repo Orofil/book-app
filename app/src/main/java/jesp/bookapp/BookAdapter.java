@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import jesp.bookapp.db.Book;
+import jesp.bookapp.db.BookStatus;
 import jesp.bookapp.db.BookWithAuthors;
 
 import java.util.ArrayList;
@@ -26,6 +27,7 @@ public class BookAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
     public interface BookActionListener {
         void onBookClick(BookWithAuthors book);
+        void onStatusChange(BookWithAuthors book, BookStatus newStatus);
         void onDeleteBook(BookWithAuthors book);
     }
 
@@ -74,6 +76,34 @@ public class BookAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         return items.size();
     }
 
+    public static String statusLabel(Context context, BookStatus status) {
+        switch (status) {
+            case READING:
+                return context.getString(R.string.status_reading);
+            case READ:
+                return context.getString(R.string.status_read);
+            case WISHLIST:
+                return context.getString(R.string.status_wishlist);
+            case OWNED:
+            default:
+                return context.getString(R.string.status_owned);
+        }
+    }
+
+    private static int statusColor(BookStatus status) {
+        switch (status) {
+            case READING:
+                return R.color.status_reading;
+            case READ:
+                return R.color.status_read;
+            case WISHLIST:
+                return R.color.status_wishlist;
+            case OWNED:
+            default:
+                return R.color.status_owned;
+        }
+    }
+
     private static class HeaderViewHolder extends RecyclerView.ViewHolder {
         private final TextView textHeader;
 
@@ -88,6 +118,7 @@ public class BookAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     }
 
     private class BookViewHolder extends RecyclerView.ViewHolder {
+        private final View layout;
         private final ImageView ivBookImage;
         private final TextView textTitle;
         private final TextView textAuthors;
@@ -98,6 +129,7 @@ public class BookAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
         BookViewHolder(@NonNull View itemView) {
             super(itemView);
+            layout = itemView.findViewById(R.id.layoutBookItem);
             ivBookImage = itemView.findViewById(R.id.ivBookImage);
             textTitle = itemView.findViewById(R.id.tvBookName);
             textAuthors = itemView.findViewById(R.id.tvBookAuthor);
@@ -161,6 +193,9 @@ public class BookAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                 ivBookImage.setImageResource(R.drawable.baseline_menu_book_24);
             }
 
+            // Color the item based on the status
+            layout.setBackgroundResource(statusColor(book.getStatus()));
+
             itemView.setOnClickListener(v -> {
                 if (listener != null) {
                     listener.onBookClick(bookWithAuthors);
@@ -169,7 +204,7 @@ public class BookAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             btnInfo.setOnClickListener(v -> showOverflowMenu(v, bookWithAuthors));
         }
 
-        private void showOverflowMenu(View anchor, BookWithAuthors bookWithAuthors) {
+        private void showOverflowMenu(View anchor, BookWithAuthors book) {
             PopupMenu popupMenu = new PopupMenu(anchor.getContext(), anchor);
             popupMenu.inflate(R.menu.item_book_menu);
             popupMenu.setOnMenuItemClickListener(menuItem -> {
@@ -177,13 +212,30 @@ public class BookAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                     return false;
                 }
                 int itemId = menuItem.getItemId();
-                if (itemId == R.id.actionDeleteBook) {
-                    listener.onDeleteBook(bookWithAuthors);
+                BookStatus newStatus = getBookStatusFromMenuItem(itemId);
+                if (newStatus != null) {
+                    listener.onStatusChange(book, newStatus);
+                    return true;
+                } else if (itemId == R.id.actionDeleteBook) {
+                    listener.onDeleteBook(book);
                     return true;
                 }
                 return false;
             });
             popupMenu.show();
+        }
+
+        private BookStatus getBookStatusFromMenuItem(int itemId) {
+            if (itemId == R.id.itemStatusOwned) {
+                return BookStatus.OWNED;
+            } else if (itemId == R.id.itemStatusReading) {
+                return BookStatus.READING;
+            } else if (itemId == R.id.itemStatusRead) {
+                return BookStatus.READ;
+            } else if (itemId == R.id.itemStatusWishlist) {
+                return BookStatus.WISHLIST;
+            }
+            return null;
         }
     }
 }

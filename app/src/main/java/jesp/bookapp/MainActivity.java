@@ -49,6 +49,8 @@ public class MainActivity extends AppCompatActivity {
         db = Room.databaseBuilder(
                 getApplicationContext(),
                 Database.class,
-                "book-app-db").allowMainThreadQueries().build();
+                "book-app-db").allowMainThreadQueries()
+                .fallbackToDestructiveMigration()
+                .build();
     }
 }

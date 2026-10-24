@@ -22,6 +22,12 @@
     <string name="label_comment_value">Comment: %1$s</string>
     <string name="menu_reading_status">Reading status</string>
 
+    <!-- Statuses -->
+    <string name="status_owned">Owned</string>
+    <string name="status_reading">Currently reading</string>
+    <string name="status_read">Read</string>
+    <string name="status_wishlist">Wishlist</string>
+
     <!-- Add / edit book -->
     <string name="title_add_book">Add Book</string>
     <string name="title_edit_book">Edit Book</string>

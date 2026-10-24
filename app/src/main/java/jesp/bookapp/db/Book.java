@@ -21,6 +21,9 @@ public class Book {
     private String comment;
     private String photoURI;
 
+    @NonNull
+    private BookStatus status = BookStatus.OWNED;
+
     public int getID() {
         return ID;
     }
@@ -92,5 +95,14 @@ public class Book {
 
     public void setPhotoURI(String photoURI) {
         this.photoURI = photoURI;
+    }
+
+    @NonNull
+    public BookStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(@NonNull BookStatus status) {
+        this.status = status;
     }
 }

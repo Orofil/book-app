@@ -9,7 +9,9 @@ import android.text.TextUtils;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.ImageView;
+import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -23,6 +25,7 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.bumptech.glide.Glide;
 import jesp.bookapp.db.Book;
+import jesp.bookapp.db.BookStatus;
 import jesp.bookapp.db.BookWithAuthors;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.android.material.textfield.TextInputEditText;
@@ -50,6 +53,7 @@ public class EditBookActivity extends AppCompatActivity {
     private TextInputEditText editYear;
     private TextInputEditText editPages;
     private TextInputEditText editComment;
+    private Spinner spinnerStatus;
 
     private String coverUri;
     private String pendingPictureUri;
@@ -126,6 +130,12 @@ public class EditBookActivity extends AppCompatActivity {
         editPages = findViewById(R.id.editPages);
         editComment = findViewById(R.id.editComment);
 
+        spinnerStatus = findViewById(R.id.spinnerStatus);
+        ArrayAdapter<CharSequence> statusAdapter = ArrayAdapter.createFromResource(
+                this, R.array.book_statuses, android.R.layout.simple_spinner_item);
+        statusAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinnerStatus.setAdapter(statusAdapter);
+
         findViewById(R.id.btnBookPhotoCamera).setOnClickListener(v -> onTakePhotoClicked());
         findViewById(R.id.btnBookPhotoGallery).setOnClickListener(v -> onPickFromGalleryClicked());
 
@@ -142,6 +152,7 @@ public class EditBookActivity extends AppCompatActivity {
         editYear.setText(book.getYear() == null ? "" : String.valueOf(book.getYear()));
         editPages.setText(book.getPageCount() == null ? "" : String.valueOf(book.getPageCount()));
         editComment.setText(book.getComment());
+        spinnerStatus.setSelection(book.getStatus().ordinal());
 
         coverUri = book.getPhotoURI();
         updateCoverPreview();
@@ -201,6 +212,7 @@ public class EditBookActivity extends AppCompatActivity {
         book.setPageCount(parseIntOrNull(textOf(editPages)));
         book.setComment(textOf(editComment));
         book.setPhotoURI(coverUri);
+        book.setStatus(BookStatus.values()[spinnerStatus.getSelectedItemPosition()]);
 
         List<String> authorNames = new ArrayList<>(Arrays.asList(textOf(editAuthors).split(",")));
 

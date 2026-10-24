@@ -4,7 +4,18 @@
         android:id="@+id/menuReadingStatus"
         android:title="@string/menu_reading_status">
         <menu>
-            <!-- TODO reading statuses -->
+            <item
+                android:id="@+id/itemStatusOwned"
+                android:title="@string/status_owned" />
+            <item
+                android:id="@+id/itemStatusReading"
+                android:title="@string/status_reading" />
+            <item
+                android:id="@+id/itemStatusRead"
+                android:title="@string/status_read" />
+            <item
+                android:id="@+id/itemStatusWishlist"
+                android:title="@string/status_wishlist" />
         </menu>
     </item>
     <item
