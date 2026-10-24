@@ -186,7 +186,6 @@ public class BookAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
                         .load(android.net.Uri.parse(book.getPhotoURI()))
                         .placeholder(R.drawable.baseline_menu_book_24)
                         .error(R.drawable.baseline_menu_book_24)
-                        .centerCrop()
                         .into(ivBookImage);
             } else {
                 Glide.with(context).clear(ivBookImage);

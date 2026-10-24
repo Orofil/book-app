@@ -163,7 +163,6 @@ public class EditBookActivity extends AppCompatActivity {
             imageCover.setVisibility(View.VISIBLE);
             Glide.with(this)
                     .load(Uri.parse(coverUri))
-                    .centerCrop()
                     .into(imageCover);
         } else {
             imageCover.setVisibility(View.GONE);
