@@ -2,16 +2,16 @@
 <resources>
     <!-- SortOption enum -->
     <string-array name="sort_options">
-        <item>Kirjailija ja nimi</item>
-        <item>Nimi</item>
+        <item>Tekijä ja kirjan nimi</item>
+        <item>Kirjan nimi</item>
         <item>Vuosi</item>
     </string-array>
 
-    <!-- SortOption enum -->
+    <!-- BookStatus enum -->
     <string-array name="book_statuses">
         <item>Omistuksessa</item>
         <item>Luen parhaillaan</item>
         <item>Luettu</item>
-        <item>Lukulistalla</item>
+        <item>Toivelistalla</item>
     </string-array>
 </resources>

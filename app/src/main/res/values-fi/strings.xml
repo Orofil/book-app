@@ -1,0 +1,60 @@
+<resources>
+    <string name="app_name">BookApp</string>
+
+    <!-- Language menu -->
+    <string name="menu_language">Kieli</string>
+
+    <!-- Navigation -->
+    <string name="nav_search">Haku</string>
+    <string name="nav_books">Kirjat</string>
+    <string name="nav_reading_list">Lukulista</string>
+
+    <!-- Book list -->
+    <string name="label_sort_by">Järjestys</string>
+    <string name="label_group_by_location">Ryhmittele sijainti</string>
+    <string name="empty_books">Lisää kirja painamalla + !</string>
+    <string name="empty_reading_list">Ei mitään luettavaa…\n(käytä kirjan valikkoa kirjalistassa!)</string>
+    <string name="fab_add_book">Lisää kirja</string>
+    <string name="group_no_location">Ei sijaintia</string>
+
+    <!-- Book item -->
+    <string name="label_by">tehnyt %1$s</string>
+    <string name="label_unknown_author">Tuntematon tekijä</string>
+    <string name="label_page_count">%1$d sivua</string>
+    <string name="label_location_value">Sijainti: %1$s</string>
+    <string name="label_comment_value">Kommentti: %1$s</string>
+    <string name="menu_reading_status">Lukutilanne</string>
+
+    <!-- Statuses -->
+    <string name="status_owned">Omistuksessa</string>
+    <string name="status_reading">Luen parhaillaan</string>
+    <string name="status_read">Luettu</string>
+    <string name="status_wishlist">Toivelistalla</string>
+
+    <!-- Add / edit book -->
+    <string name="title_add_book">Lisää kirja</string>
+    <string name="title_edit_book">Muokkaa kirjaa</string>
+    <string name="label_title">Kirjan nimi</string>
+    <string name="label_authors">Tekijät</string>
+    <string name="label_location">Sijainti</string>
+    <string name="label_publisher">Kustantaja</string>
+    <string name="label_year">Julkaisuvuosi</string>
+    <string name="label_pages">Sivumäärä</string>
+    <string name="label_comment">Kommentti</string>
+    <string name="label_status">Lukutilanne</string>
+    <string name="button_take_photo">Ota kuva</string>
+    <string name="button_pick_gallery">Valitse galleriasta</string>
+    <string name="fab_save">Tallenna</string>
+    <string name="action_delete">Poista</string>
+    <string name="error_title_required">Kirjan nimi vaaditaan</string>
+    <string name="msg_book_saved">Kirja tallennettu</string>
+    <string name="msg_book_deleted">Kirja poistettu</string>
+    <string name="dialog_delete_title">Poistetaanko kirja?</string>
+    <string name="dialog_delete_message">Haluatko varmasti poistaa tämän kirjan lopullisesti? 🥺</string>
+    <string name="action_cancel">Peruuta</string>
+    <string name="action_delete_confirm">Poista</string>
+    <string name="desc_book_photo">Kirjan kuva</string>
+
+    <string name="msg_camera_permission_required">Lupa kameran käyttöön tarvitaan kuvien ottoon.</string>
+    <string name="msg_storage_permission_required">Lupa tallennustilan käyttöön tarvitaan kuvien tallentamiseen.</string>
+</resources>

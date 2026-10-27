@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:icon="@drawable/baseline_language_24"
+        android:title="@string/menu_language"
+        app:showAsAction="ifRoom">
+        <menu>
+            <item
+                android:id="@+id/menuLanguageEN"
+                android:title="@string/menu_language_en" />
+            <item
+                android:id="@+id/menuLanguageFI"
+                android:title="@string/menu_language_fi" />
+        </menu>
+    </item>
+</menu>

@@ -1,11 +1,15 @@
 package jesp.bookapp;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.appcompat.widget.Toolbar;
+import androidx.core.os.LocaleListCompat;
 import androidx.fragment.app.Fragment;
 import androidx.room.Room;
 
 import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
 
 import jesp.bookapp.db.Database;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
@@ -52,5 +56,28 @@ public class MainActivity extends AppCompatActivity {
                 "book-app-db").allowMainThreadQueries()
                 .fallbackToDestructiveMigration()
                 .build();
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.language_menu, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        int itemId = item.getItemId();
+        if (itemId == R.id.menuLanguageEN) {
+            setAppLocale("en");
+            return true;
+        } else if (itemId == R.id.menuLanguageFI) {
+            setAppLocale("fi");
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+    private void setAppLocale(String languageTag) {
+        AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(languageTag));
     }
 }

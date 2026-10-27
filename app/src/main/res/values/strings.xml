@@ -1,6 +1,11 @@
 <resources>
     <string name="app_name">My Books</string>
 
+    <!-- Language menu -->
+    <string name="menu_language">Language</string>
+    <string name="menu_language_en" translatable="false">English</string>
+    <string name="menu_language_fi" translatable="false">Suomi</string>
+
     <!-- Navigation -->
     <string name="nav_search">Search</string>
     <string name="nav_books">Books</string>
@@ -10,7 +15,7 @@
     <string name="label_sort_by">Sort by</string>
     <string name="label_group_by_location">Group by location</string>
     <string name="empty_books">Tap + to add a book!</string>
-    <string name="empty_reading_list">Nothing to read…\n(use the three dots in the book list!)</string>
+    <string name="empty_reading_list">Nothing to read…\n(use a book\'s menu in the book list!)</string>
     <string name="fab_add_book">Add book</string>
     <string name="group_no_location">No location</string>
 
@@ -37,8 +42,8 @@
     <string name="label_publisher">Publisher</string>
     <string name="label_year">Year published</string>
     <string name="label_pages">Page count</string>
-    <string name="label_status">Reading status</string>
     <string name="label_comment">Comment</string>
+    <string name="label_status">Reading status</string>
     <string name="button_take_photo">Take photo</string>
     <string name="button_pick_gallery">Choose from gallery</string>
     <string name="fab_save">Save</string>
