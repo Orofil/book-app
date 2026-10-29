@@ -95,9 +95,9 @@
 
         <ImageButton
             android:id="@+id/btnBookInfo"
-            android:layout_width="46dp"
-            android:layout_height="46dp"
-            android:layout_marginStart="4dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/menu_book_options"
             android:src="@drawable/baseline_more_vert_24"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"

@@ -23,6 +23,7 @@
     <string name="label_page_count">%1$d sivua</string>
     <string name="label_location_value">Sijainti: %1$s</string>
     <string name="label_comment_value">Kommentti: %1$s</string>
+    <string name="menu_book_options">Kirjan asetukset</string>
     <string name="menu_reading_status">Lukutilanne</string>
 
     <!-- Statuses -->

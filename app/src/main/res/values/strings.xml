@@ -25,6 +25,7 @@
     <string name="label_page_count">%1$d pages</string>
     <string name="label_location_value">Location: %1$s</string>
     <string name="label_comment_value">Comment: %1$s</string>
+    <string name="menu_book_options">Book options</string>
     <string name="menu_reading_status">Reading status</string>
 
     <!-- Statuses -->
