@@ -1,5 +1,7 @@
 package jesp.bookapp;
 
+import static jesp.bookapp.db.Database.MIGRATION_2_3;
+
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.appcompat.widget.Toolbar;
@@ -54,7 +56,7 @@ public class MainActivity extends AppCompatActivity {
                 getApplicationContext(),
                 Database.class,
                 "book-app-db").allowMainThreadQueries()
-                .fallbackToDestructiveMigration()
+                .addMigrations(MIGRATION_2_3)
                 .build();
     }
 

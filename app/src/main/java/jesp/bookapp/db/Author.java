@@ -2,9 +2,10 @@ package jesp.bookapp.db;
 
 import androidx.annotation.NonNull;
 import androidx.room.Entity;
+import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
-@Entity
+@Entity(indices = {@Index(value = "name", unique = true)})
 public class Author {
 
     @PrimaryKey(autoGenerate = true)
