@@ -5,6 +5,7 @@ import androidx.room.Entity;
 import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
+/** Book author entity.<p>Stores an ID and a unique name. */
 @Entity(indices = {@Index(value = "name", unique = true)})
 public class Author {
 

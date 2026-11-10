@@ -7,6 +7,11 @@ import androidx.room.Relation;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * A {@link Book} together with a list of its {@link Author Authors}.
+ * <p>
+ * Authors are saved through the {@link BookAuthor} class.
+ */
 public class BookWithAuthors {
 
     @Embedded
@@ -20,6 +25,7 @@ public class BookWithAuthors {
     public List<Author> authors = new ArrayList<>();
 
     // TODO or maybe order the books by order written
+    /** Get the name of the author that is first alphabetically. */
     public String getFirstAuthorName() {
         String first = null;
         for (Author author : authors) {
@@ -30,6 +36,7 @@ public class BookWithAuthors {
         return first == null ? "" : first;
     }
 
+    /** Get all the author names joined by commas. */
     public String getAuthorNamesJoined() {
         StringBuilder builder = new StringBuilder();
         for (int i = 0; i < authors.size(); i++) {

@@ -11,9 +11,12 @@ import jesp.bookapp.MainActivity;
 import java.util.ArrayList;
 import java.util.List;
 
+/** Database interface for handling books and authors. */
 public class BookRepository {
+
     private final BookDao bookDao;
     private final AuthorDao authorDao;
+    /** Handles transaction listener notifications. */
     private final Handler mainThreadHandler = new Handler(Looper.getMainLooper());
 
     public BookRepository() {
@@ -30,10 +33,16 @@ public class BookRepository {
         return bookDao.getBookWithAuthors(bookID);
     }
 
+    /** Interface for a listener that reacts to a database transaction being finished. */
     public interface OnDoneListener {
+        /** Executed when a database transaction is finished. */
         void onDone();
     }
 
+    /**
+     * Insert or update the given book and all the authors.
+     * Deletes any previous authors the book may have had. Notifies the listener when done.
+     */
     public void insertBook(@NonNull Book book, @NonNull List<String> authorNames, OnDoneListener listener) {
         MainActivity.db.getTransactionExecutor().execute(() -> {
             long bookID = book.getID() == 0 ? bookDao.insert(book) : updateAndReturnID(book);
@@ -58,6 +67,7 @@ public class BookRepository {
         });
     }
 
+    /** Update the given book. Notifies the listener when done. */
     public void updateBook(@NonNull Book book, OnDoneListener listener) {
         MainActivity.db.getTransactionExecutor().execute(() -> {
             bookDao.update(book);
@@ -65,6 +75,7 @@ public class BookRepository {
         });
     }
 
+    /** Delete the given book. Notifies the listener when done. */
     public void deleteBook(@NonNull Book book, OnDoneListener listener) {
         MainActivity.db.getTransactionExecutor().execute(() -> {
             bookDao.delete(book);
@@ -72,11 +83,16 @@ public class BookRepository {
         });
     }
 
+    /** Updates the book in the database and returns its ID. */
     private long updateAndReturnID(Book book) {
         bookDao.update(book);
         return book.getID();
     }
 
+    /**
+     * Gets the ID of an existing author for this name,
+     * or creates a new author if it doesn't exist.
+     */
     private long getOrCreateAuthorID(String name) {
         Author existing = authorDao.findByName(name);
         if (existing != null) {
@@ -87,6 +103,7 @@ public class BookRepository {
         return authorDao.insert(author);
     }
 
+    /** Post to the {@link OnDoneListener#onDone()} of the listener. */
     private void notifyDone(OnDoneListener listener) {
         if (listener != null) {
             mainThreadHandler.post(listener::onDone);

@@ -4,6 +4,12 @@ import androidx.annotation.NonNull;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
+/**
+ * Book entity.
+ * <p>
+ * Stores an ID, title, subtitle, location, publishing year, publisher, page count,
+ * comment, a photo and {@link BookStatus}.
+ */
 @Entity
 public class Book {
 

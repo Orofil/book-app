@@ -5,6 +5,7 @@ import androidx.room.ForeignKey;
 import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
+/** A joining entity for a book-author relation. */
 @Entity(
         tableName = "book_author",
         primaryKeys = {"bookID", "authorID"},
