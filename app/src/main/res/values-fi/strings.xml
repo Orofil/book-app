@@ -14,6 +14,8 @@
     <string name="label_group_by_location">Ryhmittele sijainti</string>
     <string name="empty_books">Lisää kirja painamalla + !</string>
     <string name="empty_reading_list">Ei mitään luettavaa…\n(käytä kirjan valikkoa kirjalistassa!)</string>
+    <string name="search_books">Hae mitä vain</string>
+    <string name="empty_search_results">Haettuja kirjoja ei löytynyt.</string>
     <string name="fab_add_book">Lisää kirja</string>
     <string name="group_no_location">Ei sijaintia</string>
 

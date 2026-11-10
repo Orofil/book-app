@@ -11,12 +11,15 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.CompoundButton;
+import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.TextView;
 
@@ -33,6 +36,7 @@ public class BookListFragment extends Fragment {
     private BookViewModel viewModel;
     private BookAdapter adapter;
     private TextView emptyView;
+    private EditText searchEditText;
     private Spinner sortSpinner;
     private MaterialSwitch groupByLocationSwitch;
 
@@ -52,6 +56,7 @@ public class BookListFragment extends Fragment {
 
         RecyclerView recyclerView = view.findViewById(R.id.rvBookList);
         emptyView = view.findViewById(R.id.tvEmptyList);
+        searchEditText = view.findViewById(R.id.editSearch);
         sortSpinner = view.findViewById(R.id.spinnerSort);
         groupByLocationSwitch = view.findViewById(R.id.switch_group_location);
         FloatingActionButton fab = view.findViewById(R.id.fabAddBook);
@@ -99,6 +104,22 @@ public class BookListFragment extends Fragment {
 
         groupByLocationSwitch.setOnCheckedChangeListener((CompoundButton buttonView, boolean isChecked) -> refreshList());
 
+        // Searching
+        searchEditText.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                refreshList();
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
+
         // Open book creation
         fab.setOnClickListener(v -> startActivity(new Intent(requireContext(), EditBookActivity.class)));
 
@@ -110,12 +131,19 @@ public class BookListFragment extends Fragment {
     }
 
     private void refreshList() {
+        // Search filter
+        String query = searchEditText.getText().toString();
+        List<BookWithAuthors> matching = BookListUtils.matching(listedBooks, query);
+
         SortOption sortOption = SortOption.values()[sortSpinner.getSelectedItemPosition()];
-        List<BookWithAuthors> sorted = BookListUtils.sorted(listedBooks, sortOption);
+        List<BookWithAuthors> sorted = BookListUtils.sorted(matching, sortOption);
         List<ListItem> items = groupByLocationSwitch.isChecked()
                 ? BookListUtils.listGroupedByLocation(requireContext(), sorted)
                 : BookListUtils.listNoGrouping(sorted);
         adapter.submitList(items);
+
+        emptyView.setText(sorted.isEmpty() && !query.trim().isEmpty()
+                ? R.string.empty_search_results : R.string.empty_books);
         emptyView.setVisibility(sorted.isEmpty() ? View.VISIBLE : View.GONE);
     }
 }

@@ -16,6 +16,8 @@
     <string name="label_group_by_location">Group by location</string>
     <string name="empty_books">Tap + to add a book!</string>
     <string name="empty_reading_list">Nothing to read…\n(use a book\'s menu in the book list!)</string>
+    <string name="search_books">Search for anything</string>
+    <string name="empty_search_results">No books found for the search.</string>
     <string name="fab_add_book">Add book</string>
     <string name="group_no_location">No location</string>
 

@@ -2,6 +2,7 @@ package jesp.bookapp;
 
 import android.content.Context;
 
+import jesp.bookapp.db.Book;
 import jesp.bookapp.db.BookWithAuthors;
 
 import java.util.ArrayList;
@@ -38,6 +39,46 @@ public class BookListUtils {
                 break;
         }
         return copy;
+    }
+
+    /**
+     * Returns a list of books matching the given query or all books if the query is empty.
+     * See {@link #matches(BookWithAuthors, String)} for the matching rules.
+     */
+    public static List<BookWithAuthors> matching(List<BookWithAuthors> books, String query) {
+        String normalizedQuery = query == null ? "" : query.trim().toLowerCase(Locale.ROOT);
+        List<BookWithAuthors> result = new ArrayList<>();
+        if (normalizedQuery.isEmpty()) {
+            result.addAll(books);
+            return result;
+        }
+
+        for (BookWithAuthors bookWithWriters : books) {
+            if (matches(bookWithWriters, normalizedQuery)) {
+                result.add(bookWithWriters);
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Checks if the book matches the given query. Searches for the text in the book title,
+     * authors, location, publisher, year, page count and comment.
+     */
+    private static boolean matches(BookWithAuthors ba, String query) {
+        Book book = ba.book;
+        return contains(book.getTitle(), query)
+                || contains(ba.getAuthorNamesJoined(), query)
+                || contains(book.getLocation(), query)
+                || contains(book.getPublisher(), query)
+                || contains(book.getYear() == null ? null : book.getYear().toString(), query)
+                || contains(book.getPageCount() == null ? null : book.getPageCount().toString(), query)
+                || contains(book.getComment(), query);
+    }
+
+    /** Checks if the {@code field} string contains the {@code query} string. */
+    private static boolean contains(String field, String query) {
+        return field != null && field.toLowerCase(Locale.ROOT).contains(query);
     }
 
     public static List<ListItem> listNoGrouping(List<BookWithAuthors> sortedBooks) {

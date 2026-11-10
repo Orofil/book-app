@@ -2,9 +2,12 @@ package jesp.bookapp;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.EditText;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -28,6 +31,9 @@ public class ReadingListFragment extends Fragment {
     private BookViewModel viewModel;
     private BookAdapter adapter;
     private TextView emptyView;
+    private EditText searchEditText;
+    
+    private List<BookWithAuthors> listedBooks = new ArrayList<>();
 
     @Override
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, Bundle savedInstanceState) {
@@ -43,6 +49,7 @@ public class ReadingListFragment extends Fragment {
 
         RecyclerView recyclerView = view.findViewById(R.id.rvReadingList);
         emptyView = view.findViewById(R.id.tvEmptyList);
+        searchEditText = view.findViewById(R.id.editSearch);
 
         adapter = new BookAdapter(new BookAdapter.BookActionListener() {
             @Override
@@ -72,12 +79,40 @@ public class ReadingListFragment extends Fragment {
         recyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
         recyclerView.setAdapter(adapter);
 
+        // Searching
+        searchEditText.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                refreshList();
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
+
         // Update list when books change
         viewModel.getAllBooks().observe(getViewLifecycleOwner(), books -> {
-            List<ListItem> items = buildSections(books == null ? new ArrayList<>() : books);
-            adapter.submitList(items);
-            emptyView.setVisibility(items.isEmpty() ? View.VISIBLE : View.GONE);
+            listedBooks = books == null ? new ArrayList<>() : books;
+            refreshList();
         });
+    }
+
+    private void refreshList() {
+        // Search filter
+        String query = searchEditText.getText().toString();
+        List<BookWithAuthors> matching = BookListUtils.matching(listedBooks, query);
+
+        List<ListItem> items = buildSections(matching);
+        adapter.submitList(items);
+
+        emptyView.setText(items.isEmpty() && !query.trim().isEmpty()
+                ? R.string.empty_search_results : R.string.empty_reading_list);
+        emptyView.setVisibility(items.isEmpty() ? View.VISIBLE : View.GONE);
     }
 
     private List<ListItem> buildSections(List<BookWithAuthors> books) {

@@ -36,9 +36,6 @@ public class MainActivity extends AppCompatActivity {
                 fragment = new BookListFragment();
             } else if (itemId == R.id.nav_reading_list) {
                 fragment = new ReadingListFragment();
-            } else if (itemId == R.id.nav_search) {
-                // TODO
-                return false;
             } else {
                 return false;
             }
