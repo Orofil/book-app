@@ -34,6 +34,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+/** Activity for editing and adding books. */
 public class EditBookActivity extends AppCompatActivity {
 
     /** Name for the extra item in an Intent that passes the ID of the book to add or edit. */
@@ -43,6 +44,7 @@ public class EditBookActivity extends AppCompatActivity {
 
     private BookViewModel viewModel;
     private int bookID = NO_ID;
+    /** {@code true} if the form is populated with the info of a book. */
     private boolean formPopulated = false;
 
     private ImageView imageCover;
@@ -56,8 +58,13 @@ public class EditBookActivity extends AppCompatActivity {
     private Spinner spinnerStatus;
 
     private String coverUri;
+    /**
+     * Stores the cover image URI between creating the file destination and
+     * the image being taken.
+     * */
     private String pendingPictureUri;
 
+    /** Request camera permission and call {@link #onTakePhotoClicked()} if granted. */
     private final ActivityResultLauncher<String> requestCameraPermissionLauncher =
             registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {
                 if (granted) {
@@ -67,6 +74,7 @@ public class EditBookActivity extends AppCompatActivity {
                 }
             });
 
+    /** Launch the camera to take a photo and then update the cover image. */
     private final ActivityResultLauncher<Uri> takePictureLauncher =
             registerForActivityResult(new ActivityResultContracts.TakePicture(), success -> {
                 if (success != null && success && pendingPictureUri != null) {
@@ -75,6 +83,7 @@ public class EditBookActivity extends AppCompatActivity {
                 }
             });
 
+    /** Launch the gallery for image selection and then update the cover image. */
     private final ActivityResultLauncher<PickVisualMediaRequest> pickMediaLauncher =
             registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
                 if (uri == null) {
@@ -89,6 +98,10 @@ public class EditBookActivity extends AppCompatActivity {
                 }
             });
 
+    /**
+     * Loads the layouts, gets the edited book from the activity intent
+     * and loads it into the editor using {@link #populateForm(BookWithAuthors)}.
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -119,7 +132,7 @@ public class EditBookActivity extends AppCompatActivity {
         }
     }
 
-    /** Find views for editor components and add click listeners. */
+    /** Finds views for editor components and add click listeners. */
     private void bindViews() {
         imageCover = findViewById(R.id.ivBook);
         editTitle = findViewById(R.id.editTitle);
@@ -143,6 +156,7 @@ public class EditBookActivity extends AppCompatActivity {
         fabSave.setOnClickListener(v -> onSaveClicked());
     }
 
+    /** Populates the form inputs with the data from the given book. */
     private void populateForm(BookWithAuthors bookWithAuthors) {
         Book book = bookWithAuthors.book;
         editTitle.setText(book.getTitle());
@@ -158,6 +172,7 @@ public class EditBookActivity extends AppCompatActivity {
         updateCoverPreview();
     }
 
+    /** Updates the book cover ImageView. */
     private void updateCoverPreview() {
         if (coverUri != null) {
             imageCover.setVisibility(View.VISIBLE);
@@ -171,12 +186,20 @@ public class EditBookActivity extends AppCompatActivity {
         }
     }
 
+    /**
+     * Handles the click event for the gallery button.
+     * Launches the {@link #pickMediaLauncher}.
+     */
     private void onPickFromGalleryClicked() {
         pickMediaLauncher.launch(new PickVisualMediaRequest.Builder()
                 .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
                 .build());
     }
 
+    /**
+     * Handles the click event for the "Take Photo" button.
+     * Launches the {@link #requestCameraPermissionLauncher}.
+     */
     private void onTakePhotoClicked() {
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
             requestCameraPermissionLauncher.launch(Manifest.permission.CAMERA);
@@ -185,6 +208,7 @@ public class EditBookActivity extends AppCompatActivity {
         launchCamera();
     }
 
+    /** Creates a destination for a new image and launches the camera. */
     private void launchCamera() {
         ImageStorageUtil.Destination destination = ImageStorageUtil.createImageDestination(this, ImageStorageUtil.newFileName());
         if (destination.writeUri == null) {
@@ -195,6 +219,10 @@ public class EditBookActivity extends AppCompatActivity {
         takePictureLauncher.launch(destination.writeUri);
     }
 
+    /**
+     * When clicking save, writes the form fields to a Book object and inserts
+     * that and the authors to the database.
+     */
     private void onSaveClicked() {
         String title = textOf(editTitle);
         if (TextUtils.isEmpty(title)) {
@@ -213,6 +241,7 @@ public class EditBookActivity extends AppCompatActivity {
         book.setPhotoURI(coverUri);
         book.setStatus(BookStatus.values()[spinnerStatus.getSelectedItemPosition()]);
 
+        // Split authors by commas
         List<String> authorNames = new ArrayList<>(Arrays.asList(textOf(editAuthors).split(",")));
 
         viewModel.insertBook(book, authorNames, () -> {
@@ -221,6 +250,7 @@ public class EditBookActivity extends AppCompatActivity {
         });
     }
 
+    /** When clicking delete, shows an alert that deletes the book on confirm. */
     private void onDeleteClicked() {
         new AlertDialog.Builder(this)
                 .setTitle(R.string.dialog_delete_title)
@@ -237,10 +267,12 @@ public class EditBookActivity extends AppCompatActivity {
                 .show();
     }
 
+    /** Returns the trimmed text of an input, or {@code null} if the text is empty. */
     private static String textOf(TextInputEditText editText) {
         return editText.getText() == null ? "" : editText.getText().toString().trim();
     }
 
+    /** Parses the given text as an integer. Returns {@code null} if the text is not an integer. */
     private static Integer parseIntOrNull(String text) {
         if (TextUtils.isEmpty(text)) {
             return null;
@@ -252,6 +284,7 @@ public class EditBookActivity extends AppCompatActivity {
         }
     }
 
+    /** Creates the delete button as a menu into the toolbar. */
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         if (bookID != NO_ID) {
@@ -260,6 +293,7 @@ public class EditBookActivity extends AppCompatActivity {
         return true;
     }
 
+    /** Handles toolbar option selection, so either going back to the main activity or deletion. */
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         int itemId = item.getItemId();

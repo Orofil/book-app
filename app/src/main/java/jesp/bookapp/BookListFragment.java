@@ -31,6 +31,7 @@ import com.google.android.material.materialswitch.MaterialSwitch;
 import java.util.ArrayList;
 import java.util.List;
 
+/** Fragment for the book list part of the app. */
 public class BookListFragment extends Fragment {
 
     private BookViewModel viewModel;
@@ -42,12 +43,14 @@ public class BookListFragment extends Fragment {
 
     private List<BookWithAuthors> listedBooks = new ArrayList<>();
 
+    /** Inflates the fragment layout. */
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_book_list, container, false);
     }
 
+    /** Loads the component layouts, creates the RecyclerView and BookAdapter for it */
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -61,6 +64,7 @@ public class BookListFragment extends Fragment {
         groupByLocationSwitch = view.findViewById(R.id.switch_group_location);
         FloatingActionButton fab = view.findViewById(R.id.fabAddBook);
 
+        // Create BookAdapter with callbacks for item actions
         adapter = new BookAdapter(new BookAdapter.BookActionListener() {
             @Override
             public void onBookClick(BookWithAuthors book) {
@@ -88,6 +92,7 @@ public class BookListFragment extends Fragment {
         recyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
         recyclerView.setAdapter(adapter);
 
+        // Provide the data for the sort spinner
         ArrayAdapter<CharSequence> sortAdapter = ArrayAdapter.createFromResource(
                 requireContext(), R.array.sort_options, android.R.layout.simple_spinner_item);
         sortAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
@@ -102,6 +107,7 @@ public class BookListFragment extends Fragment {
             public void onNothingSelected(AdapterView<?> parent) {}
         });
 
+        // Grouping
         groupByLocationSwitch.setOnCheckedChangeListener((CompoundButton buttonView, boolean isChecked) -> refreshList());
 
         // Searching
@@ -130,6 +136,7 @@ public class BookListFragment extends Fragment {
         });
     }
 
+    /** Refreshes the book list using the selected sorting, grouping, and the inputted search. */
     private void refreshList() {
         // Search filter
         String query = searchEditText.getText().toString();

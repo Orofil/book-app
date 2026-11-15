@@ -24,8 +24,10 @@ import jesp.bookapp.db.BookWithAuthors;
 import java.util.ArrayList;
 import java.util.List;
 
+/** Fragment for the reading list part of the app. */
 public class ReadingListFragment extends Fragment {
 
+    /** Separated sections for different reading statuses. */
     private static final BookStatus[] SECTIONS = {BookStatus.READING, BookStatus.READ, BookStatus.WISHLIST};
 
     private BookViewModel viewModel;
@@ -35,12 +37,14 @@ public class ReadingListFragment extends Fragment {
     
     private List<BookWithAuthors> listedBooks = new ArrayList<>();
 
+    /** Inflates the fragment layout. */
     @Override
     public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container, Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_reading_list, container, false);
     }
 
+    /** Loads the component layouts, creates the RecyclerView and BookAdapter for it */
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -102,6 +106,7 @@ public class ReadingListFragment extends Fragment {
         });
     }
 
+    /** Refreshes the book list using the inputted search. */
     private void refreshList() {
         // Search filter
         String query = searchEditText.getText().toString();
@@ -115,6 +120,7 @@ public class ReadingListFragment extends Fragment {
         emptyView.setVisibility(items.isEmpty() ? View.VISIBLE : View.GONE);
     }
 
+    /** Builds the status sections for the reading list. */
     private List<ListItem> buildSections(List<BookWithAuthors> books) {
         List<ListItem> result = new ArrayList<>();
         for (BookStatus status : SECTIONS) {

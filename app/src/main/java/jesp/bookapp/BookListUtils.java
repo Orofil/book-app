@@ -18,10 +18,18 @@ public class BookListUtils {
     /** Required empty constructor. */
     private BookListUtils() {}
 
+    /**
+     * Comparator first comparing the name of the first author of a {@link BookWithAuthors}
+     * and then the title.
+     */
     private static final Comparator<BookWithAuthors> SORT_AUTHOR_TITLE = Comparator
             .comparing((BookWithAuthors b) -> b.getFirstAuthorName().toLowerCase(Locale.getDefault()))
             .thenComparing(b -> b.book.getTitle().toLowerCase(Locale.getDefault()));
 
+    /**
+     * Returns the given list of books sorted according to {@code sortOption}.
+     * Defaults to {@link SortOption#AUTHOR_TITLE}.
+     */
     public static List<BookWithAuthors> sorted(List<BookWithAuthors> books, SortOption sortOption) {
         List<BookWithAuthors> copy = new ArrayList<>(books);
         switch (sortOption) {
@@ -81,6 +89,7 @@ public class BookListUtils {
         return field != null && field.toLowerCase(Locale.ROOT).contains(query);
     }
 
+    /** Returns a list of {@link ListItem ListItems} for the given books, not grouped. */
     public static List<ListItem> listNoGrouping(List<BookWithAuthors> sortedBooks) {
         List<ListItem> result = new ArrayList<>();
         for (BookWithAuthors book : sortedBooks) {
@@ -89,7 +98,9 @@ public class BookListUtils {
         return result;
     }
 
+    /** Returns a list of {@link ListItem ListItems} for the given books, grouped by location. */
     public static List<ListItem> listGroupedByLocation(Context context, List<BookWithAuthors> sortedBooks) {
+        // Create separated lists first
         List<BookWithAuthors> withLocation = new ArrayList<>();
         List<BookWithAuthors> withoutLocation = new ArrayList<>();
         for (BookWithAuthors book : sortedBooks) {
@@ -99,8 +110,10 @@ public class BookListUtils {
                 withoutLocation.add(book);
             }
         }
+        // And sort locations alphabetically
         withLocation.sort(Comparator.comparing(b -> b.book.getLocation().toLowerCase(Locale.getDefault())));
 
+        // Create full list
         List<ListItem> result = new ArrayList<>();
         String currentLocation = null;
         for (BookWithAuthors book : withLocation) {

@@ -11,8 +11,12 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 
+/**
+ * Utility class for storing book cover images.
+ */
 public class ImageStorageUtil {
 
+    /** The name of the folder for this app inside the device's pictures folder. */
     private static final String APP_FOLDER = "MyBooks";
 
     /** Required empty constructor. */
@@ -31,6 +35,7 @@ public class ImageStorageUtil {
         }
     }
 
+    /** Returns the name for a new image using the current timestamp. */
     public static String newFileName() {
         return "IMG_" + System.currentTimeMillis() + ".jpg";
     }
@@ -46,7 +51,7 @@ public class ImageStorageUtil {
     }
 
     /**
-     * Copies a selected image into the app's own pictures folder.
+     * Copies the given image (from {@code sourceUri}) into the app's own pictures folder.
      * @return Resulting display URI.
      */
     public static String copyToPictures(Context context, Uri sourceUri, String fileName) {

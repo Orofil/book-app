@@ -16,10 +16,19 @@ import android.view.MenuItem;
 import jesp.bookapp.db.Database;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
+/**
+ * The main activity that displays the other components of the application.
+ * Entry point of the application.
+ */
 public class MainActivity extends AppCompatActivity {
 
+    /** Main database instance. */
     public static Database db;
 
+    /**
+     * Create the toolbar, bottom navigation and its selected item listener,
+     * and build the database.
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -57,12 +66,14 @@ public class MainActivity extends AppCompatActivity {
                 .build();
     }
 
+    /** Open the language menu. */
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.language_menu, menu);
         return true;
     }
 
+    /** Set the application language when it's selected in the language menu. */
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         int itemId = item.getItemId();
@@ -76,6 +87,7 @@ public class MainActivity extends AppCompatActivity {
         return super.onOptionsItemSelected(item);
     }
 
+    /** Set the application language. */
     private void setAppLocale(String languageTag) {
         AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(languageTag));
     }

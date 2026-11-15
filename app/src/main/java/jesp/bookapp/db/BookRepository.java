@@ -35,7 +35,7 @@ public class BookRepository {
 
     /** Interface for a listener that reacts to a database transaction being finished. */
     public interface OnDoneListener {
-        /** Executed when a database transaction is finished. */
+        /** Called when a database transaction is finished. */
         void onDone();
     }
 
