@@ -56,3 +56,21 @@ dependencies {
     annotationProcessor("androidx.room:room-compiler:$room_version")
 
 }
+
+tasks.register<Javadoc>("generateJavadoc") {
+    group = "documentation"
+    description = "Generate Javadoc HTML of the application code."
+    dependsOn("assembleDebug")
+    source = fileTree("src/main/java") {
+        include("**/*.java")
+    }
+    classpath = tasks.named<JavaCompile>("compileDebugJavaWithJavac").get().classpath +
+        files(android.bootClasspath) +
+        fileTree(layout.buildDirectory.dir("intermediates/javac/debug/classes"))
+    destinationDir = rootProject.file("documentation/javadoc")
+    options.encoding = "UTF-8"
+    (options as StandardJavadocDocletOptions).apply {
+        charSet = "UTF-8"
+        docEncoding = "UTF-8"
+    }
+}
