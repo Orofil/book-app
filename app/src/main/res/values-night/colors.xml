@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="toolbar_background">#FF381E72</color>
+    <color name="toolbar_foreground">#FFD0BCFF</color>
+
+    <color name="text_primary">#FFDEDEDE</color>
+    <color name="text_secondary">#FF9E9E9E</color>
+
+    <!-- Book status colors for the list -->
+    <color name="status_owned">#00FFFFFF</color>
+    <color name="status_reading">#FF594D09</color>
+    <color name="status_read">#FF164216</color>
+    <color name="status_wishlist">#FF13255F</color>
+
+    <color name="header_background">#1C1C26</color>
+</resources>
